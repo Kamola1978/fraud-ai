@@ -1,0 +1,9 @@
+stages:
+  make_dataset:
+    cmd: python -m src.data.make_dataset
+    deps:
+    - data/raw/creditcard.csv
+    - src/config.py
+    - src/data
+    outs:
+    - data/processed
