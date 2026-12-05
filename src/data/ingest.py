@@ -1,6 +1,7 @@
 """Xom ma'lumotni o'qish va yaxlitligini tekshirish."""
 import hashlib
 import json
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -9,6 +10,7 @@ from src.config import RAW
 
 RAW_PATH = RAW / "creditcard.csv"
 HASH_PATH = RAW / "creditcard.sha256.json"
+SOURCE = "Kaggle: mlg-ulb/creditcardfraud"
 
 
 def sha256_of(path: Path) -> str:
@@ -19,6 +21,11 @@ def sha256_of(path: Path) -> str:
     return h.hexdigest()
 
 
+def meta(path, digest):
+    return {"file": path.name, "sha256": digest, "source": SOURCE,
+            "loaded_at": date.today().isoformat()}
+
+
 def load_raw(path: Path = RAW_PATH) -> pd.DataFrame:
     """CSV ni o'qiydi; birinchi marta hash saqlaydi, keyin solishtiradi."""
     digest = sha256_of(path)
@@ -27,5 +34,5 @@ def load_raw(path: Path = RAW_PATH) -> pd.DataFrame:
         if saved != digest:
             raise ValueError("Fayl o'zgargan! SHA-256 mos kelmadi.")
     else:
-        HASH_PATH.write_text(json.dumps({"file": path.name, "sha256": digest}))
+        HASH_PATH.write_text(json.dumps(meta(path, digest), indent=2))
     return pd.read_csv(path)
