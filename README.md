@@ -14,14 +14,18 @@ Ma'lumot: Kaggle "Credit Card Fraud Detection" (284 807 tranzaksiya, 0,17% firib
 1. `creditcard.csv` ni Kaggle'dan yuklab, `data/raw/` ga qo'ying.
 2. Ma'lumot qatlamini ishga tushiring (tekshirish, takrorlarni olib tashlash, bo'lish):
 
-       python -m src.data.make_dataset
+       dvc repro
+
+   (`dvc repro` faqat kirish o'zgargan bo'lsa qayta ishlaydi; to'g'ridan-to'g'ri:
+   `python -m src.data.make_dataset`)
 
 3. Testlar: `python -m pytest tests -q`
 
 ## Papkalar tuzilishi
 
-    data/raw         xom ma'lumot (gitga kirmaydi)
-    data/processed   train / val / test (parquet)
+    data/raw         xom ma'lumot (DVC nazoratida, gitga kirmaydi)
+    data/processed   train / val / test (parquet, dvc repro natijasi)
+    data/reference   drift uchun etalon taqsimot (rejada)
     src/config.py    loyiha yo'llari
     src/data/        ingest (SHA-256), validate (pandera), split, make_dataset
     src/features/    xususiyatlar va Pipeline
@@ -30,6 +34,10 @@ Ma'lumot: Kaggle "Credit Card Fraud Detection" (284 807 tranzaksiya, 0,17% firib
     docs/            Data Card, adolatlilik hisoboti
     reports/         grafiklar (SHAP)
     tests/           pytest testlari
+    dvc.yaml         ma'lumot pipeline'i (DVC)
+    .github/         CI: ruff + pytest
+    docker/          konteynerlash (rejada)
+    src/api, src/models, src/monitoring   keyingi qatlamlar (rejada)
 
 ## Ma'lumot qatlami
 
@@ -41,4 +49,4 @@ Natija har safar bir xil: eski daftar natijalari bilan solishtirilgan.
 ## Holati
 
 Tayyor: ma'lumot, xususiyatlar, model, baholash, adolatlilik, testlar.
-Rejada: API (FastAPI), Docker, CI/CD, monitoring.
+Rejada: API (FastAPI), Docker, monitoring. CI fayli yozilgan, repo GitHub'ga yuklangach ishlaydi.
