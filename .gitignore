@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# xom va qayta ishlangan ma'lumot (katta); hash fayli qoladi
+data/raw/*
+!data/raw/creditcard.sha256.json
+data/processed/*
+
+# model va MLflow fayllari (katta, qayta yaratiladi)
+models/*.joblib
+mlflow.db
+mlruns/
+mlartifacts/
