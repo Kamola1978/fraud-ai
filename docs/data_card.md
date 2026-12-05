@@ -27,9 +27,16 @@ va Amount (summa) asl holida. Class: 0 - oddiy, 1 - firibgarlik.
 - Ma'lumot 2013-yilga oid, firibgarlik usullari o'zgargan bo'lishi mumkin.
 
 ## 6. Himoyalangan atributlar
-Asl ma'lumotda mijoz yoshi guruhi va hudud ustunlari YO'Q. Adolatlilik tahlili
-uchun sintetik atributlar yaratiladi (usuli hisobotda yoziladi) yoki o'qituvchi
-bilan kelishilgan boshqa to'plam ishlatiladi.
+Asl ma'lumotda mijoz yoshi guruhi va hudud ustunlari YO'Q (V1-V28 anonim PCA
+xususiyatlari). Adolatlilik tahlili uchun ikkita SUN'IY atribut yaratilgan (seed=42):
+
+- yosh: "<25" / ">=25"; kichik summali tranzaksiyalarda "<25" ulushi yuqoriroq
+  qilib yaratilgan;
+- hudud: "Toshkent" / "Viloyat"; summadan mustaqil, tasodifiy.
+
+Atributlar modelga xususiyat sifatida berilmaydi, faqat guruhlar bo'yicha
+baholash uchun saqlanadi. Natijalar haqiqiy mijozlarga ko'chirilmaydi, maqsad
+usulni namoyish qilish. Tafsilotlar: docs/fairness_report.md (1-2-bo'limlar).
 
 ## 7. Foydalanish chegaralari
 Faqat o'quv maqsadida. Haqiqiy bank qarorlari uchun yaroqsiz.
