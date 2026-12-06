@@ -10,3 +10,4 @@ models/*.joblib
 mlflow.db
 mlruns/
 mlartifacts/
+models/*.parquet

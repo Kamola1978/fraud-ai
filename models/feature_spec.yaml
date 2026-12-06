@@ -1,0 +1,22 @@
+features:
+  - name: V1..V28
+    type: numeric
+    source: creditcard.csv (PCA komponentlari)
+    transform: StandardScaler
+  - name: log_amount
+    type: numeric
+    source: Amount
+    transform: log1p, keyin StandardScaler
+  - name: hour_sin
+    type: numeric
+    source: Time
+    transform: sin(2*pi*soat/24), keyin StandardScaler
+  - name: hour_cos
+    type: numeric
+    source: Time
+    transform: cos(2*pi*soat/24), keyin StandardScaler
+excluded:
+  - Time    # xom ko'rinishda modelga berilmaydi (faqat 2 kunlik)
+  - Amount  # log_amount bilan almashtirilgan
+target: Class
+protected_attributes: "asl ma'lumotda yo'q, keyin qo'shiladi (fairness bosqichi)"
