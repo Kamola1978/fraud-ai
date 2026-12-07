@@ -1,4 +1,5 @@
 """FastAPI xizmati: kredit karta firibgarligini aniqlash."""
+import os
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -16,13 +17,17 @@ from src.api.security import check_api_key
 from src.api.service import ModelService
 
 MAX_BODY = 200_000  # bayt
-limiter = Limiter(key_func=get_remote_address)
+WARMUP = {"Time": 0.0, "Amount": 1.0, **{f"V{i}": 0.0 for i in range(1, 29)}}
+AUTH = Depends(check_api_key)
+limiter = Limiter(key_func=get_remote_address,
+                  enabled=os.getenv("RATE_LIMIT", "on") == "on")
 state = {}
 
 
 @asynccontextmanager
 async def lifespan(app):
     state["svc"] = ModelService()
+    state["svc"].predict([WARMUP], explain_from=0.0)  # isitish
     yield
     state.clear()
 
@@ -54,7 +59,7 @@ def make_prediction(svc, proba, reasons):
 
 @app.post("/predict", response_model=Prediction)
 @limiter.limit("60/minute")
-def predict(request: Request, tx: Transaction, _=Depends(check_api_key)):
+def predict(request: Request, tx: Transaction, _=AUTH):
     t0 = time.perf_counter()
     svc = state["svc"]
     [(proba, reasons)] = svc.predict([tx.model_dump()])
@@ -66,7 +71,7 @@ def predict(request: Request, tx: Transaction, _=Depends(check_api_key)):
 
 @app.post("/predict/batch", response_model=BatchResponse)
 @limiter.limit("10/minute")
-def predict_batch(request: Request, body: BatchRequest, _=Depends(check_api_key)):
+def predict_batch(request: Request, body: BatchRequest, _=AUTH):
     t0 = time.perf_counter()
     svc = state["svc"]
     results = svc.predict([t.model_dump() for t in body.items])
@@ -83,7 +88,7 @@ def health():
 
 
 @app.get("/model/info")
-def model_info(_=Depends(check_api_key)):
+def model_info(_=AUTH):
     svc = state["svc"]
     return {**svc.info, "threshold": svc.threshold}
 
