@@ -11,4 +11,5 @@ jobs:
           python-version: "3.11"
       - run: pip install pandas pyarrow pandera scikit-learn pytest ruff
       - run: ruff check src tests
-      - run: python -m pytest tests/test_data.py -q
+      - run: python -m pytest tests -q
+      - run: docker compose -f docker/docker-compose.yml config -q

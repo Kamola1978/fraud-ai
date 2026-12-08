@@ -7,3 +7,14 @@ stages:
     - src/data
     outs:
     - data/processed
+  drift:
+    cmd: python -m src.monitoring.drift
+    deps:
+    - models/reference_data.parquet
+    - models/model_info.json
+    - src/monitoring/drift.py
+    outs:
+    - reports/drift_report.json:
+        cache: false
+    - reports/retrain_trigger.json:
+        cache: false
