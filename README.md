@@ -1,52 +1,52 @@
-# Fraud-AI: kredit karta firibgarligini aniqlash tizimi
+# Kredit karta firibgarligini aniqlash: sun'iy intellektga asoslangan tizim
 
-"Sun'iy intellektga asoslangan kompyuter tizimi" fani bo'yicha yakuniy loyiha
-(1-variant). Tranzaksiya firibgar bo'lish ehtimolini baholaydigan ML tizimi.
+MIS2104 yakuniy loyihasi, 1-variant. Muallif: Alijonova Kamola Bobur qizi (TATU, 202-26 KIo').
 
-Ma'lumot: Kaggle "Credit Card Fraud Detection" (284 807 tranzaksiya, 0,17% firibgarlik).
+Tizim kredit karta tranzaksiyasini real vaqtda baholaydi (tasdiqlash / bloklash), qaror sababini ko'rsatadi,
+ish jarayonini kuzatadi (Prometheus, Grafana) va ma'lumotlar siljishini (drift) aniqlaydi.
 
-## O'rnatish va ishga tushirish
+## Natijalar (test to'plami)
 
-    python -m venv .venv
-    .venv\Scripts\activate
-    pip install -r requirements.txt
+| Ko'rsatkich | Qiymat |
+|---|---|
+| PR-AUC | 0.8166 |
+| ROC-AUC | 0.9803 |
+| Recall / Precision (chegara 0.28) | 0.775 / 0.873 |
+| p95 kechikish (Locust, 100 foydalanuvchi) | 70 ms (mahalliy), 88 ms (Docker) |
+| Testlar | 30 ta pytest, ruff toza |
 
-1. `creditcard.csv` ni Kaggle'dan yuklab, `data/raw/` ga qo'ying.
-2. Ma'lumot qatlamini ishga tushiring (tekshirish, takrorlarni olib tashlash, bo'lish):
+## Tez ishga tushirish
 
-       dvc repro
+```
+docker compose -f docker/docker-compose.yml up -d --build
+```
 
-   (`dvc repro` faqat kirish o'zgargan bo'lsa qayta ishlaydi; to'g'ridan-to'g'ri:
-   `python -m src.data.make_dataset`)
+- API va Swagger: http://localhost:8000/docs (kalit: `X-API-Key: dev-key`)
+- Prometheus: http://localhost:9090 | Grafana: http://localhost:3000 (admin/admin)
+- Endpointlar: `POST /predict`, `POST /predict/batch`, `GET /health`, `GET /model/info`, `GET /metrics`
 
-3. Testlar: `python -m pytest tests -q`
+## Tekshirish
 
-## Papkalar tuzilishi
+```
+.venv\Scripts\python -m pytest -q
+.venv\Scripts\python -m locust -f load/locustfile.py --headless -u 100 -r 20 -t 2m --host http://localhost:8000
+.venv\Scripts\python -m src.monitoring.drift
+.venv\Scripts\python -m src.monitoring.simulate_traffic
+```
 
-    data/raw         xom ma'lumot (DVC nazoratida, gitga kirmaydi)
-    data/processed   train / val / test (parquet, dvc repro natijasi)
-    data/reference   drift uchun etalon taqsimot (rejada)
-    src/config.py    loyiha yo'llari
-    src/data/        ingest (SHA-256), validate (pandera), split, make_dataset
-    src/features/    xususiyatlar va Pipeline
-    models/          o'qitilgan model va threshold
-    notebooks/       EDA, baseline, adolatlilik, paketlash
-    docs/            Data Card, adolatlilik hisoboti
-    reports/         grafiklar (SHAP)
-    tests/           pytest testlari
-    dvc.yaml         ma'lumot pipeline'i (DVC)
-    .github/         CI: ruff + pytest
-    docker/          konteynerlash (rejada)
-    src/api, src/models, src/monitoring   keyingi qatlamlar (rejada)
+## Tuzilma
 
-## Ma'lumot qatlami
+- `src/data`: yuklash, SHA-256, pandera tekshiruvi, bo'lish
+- `src/models`: o'qitish, baholash, paketlash (MLflow Registry)
+- `src/api`: FastAPI xizmati (xavfsizlik, tezlik limiti, metrikalar)
+- `src/monitoring`: PSI/KS drift, Evidently hisoboti, trafik simulyatsiyasi
+- `docker/`: Dockerfile, compose, Prometheus qoidalari, Grafana dashboard
+- `docs/`: ma'lumot kartasi, model kartasi, adolatlilik, xavf reestri, qayta o'qitish siyosati, xavfsizlik
+- `reports/`: yuk testi, drift hisobotlari, metrikalar
 
-`ingest` CSV ni o'qiydi va SHA-256 hash bilan yaxlitligini nazorat qiladi,
-`validate` 7 ta qoidani tekshiradi, takrorlar olib tashlanadi, `split`
-stratifikatsiyalangan 70/15/15 bo'lish qiladi (random_state=42).
-Natija har safar bir xil: eski daftar natijalari bilan solishtirilgan.
+## Cheklovlar
 
-## Holati
-
-Tayyor: ma'lumot, xususiyatlar, model, baholash, adolatlilik, testlar.
-Rejada: API (FastAPI), Docker, monitoring. CI fayli yozilgan, repo GitHub'ga yuklangach ishlaydi.
+- Ma'lumotlar anonimlashtirilgan (Kaggle creditcard.csv); yosh va hudud atributlari adolatlilik tahlili uchun sintetik.
+- Docker Desktop'da p95 mahalliy ishga tushirishdan yuqori (CPU bo'lishiladi).
+- Standart API kaliti `dev-key` faqat demo uchun; ishlab chiqarishda `FRAUD_API_KEY` o'zgartiriladi.
+- Evidently pandas < 3 talab qiladi, shuning uchun alohida `.venv-evidently` muhitida ishlaydi.

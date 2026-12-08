@@ -31,19 +31,6 @@ services:
     ports: ["3000:3000"]
     depends_on: [prometheus]
 
-  mlflow:
-    image: python:3.11-slim
-    command: >
-      sh -c "cp /seed/mlflow.db /mlflow/mlflow.db &&
-             pip install -q mlflow==3.18.0 &&
-             mlflow server --host 0.0.0.0 --port 5000
-             --backend-store-uri sqlite:////mlflow/mlflow.db
-             --default-artifact-root /mlflow/artifacts"
-    volumes:
-      - ../mlflow.db:/seed/mlflow.db:ro
-      - mlflow-data:/mlflow
-    ports: ["5000:5000"]
-
 volumes:
   grafana-data:
   mlflow-data:
