@@ -1,0 +1,33 @@
+groups:
+  - name: fraud-api
+    rules:
+      - alert: HighLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(fraud_request_seconds_bucket{endpoint="/predict"}[5m])) by (le)) > 0.5
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 kechikish 500 ms dan oshdi"
+      - alert: HighErrorRate
+        expr: sum(rate(fraud_errors_total{code=~"5.."}[5m])) / (sum(rate(fraud_predictions_total[5m])) + sum(rate(fraud_errors_total{code=~"5.."}[5m]))) > 0.02
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "5xx xatolar ulushi 2 foizdan oshdi"
+      - alert: BlockRateAnomaly
+        expr: sum(rate(fraud_predictions_total{decision="block"}[1m])) / sum(rate(fraud_predictions_total[1m])) > 0.05
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Bloklash ulushi 5 foizdan oshdi (odatda taxminan 0.2 foiz): drift yoki hujum ehtimoli"
+      - alert: ScoreDrift
+        expr: rate(fraud_probability_sum[1m]) / rate(fraud_probability_count[1m]) > 0.02
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Ortacha firibgarlik skori 0.02 dan oshdi: kiritma taqsimoti siljigan"
+      - alert: InstanceDown
+        expr: up{job="fraud-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "API javob bermayapti"

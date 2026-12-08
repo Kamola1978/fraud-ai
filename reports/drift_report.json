@@ -1,0 +1,95 @@
+{
+  "normal_oyna": {
+    "drifted_features": 0,
+    "alert": false,
+    "top": [
+      {
+        "feature": "V24",
+        "psi": 0.017,
+        "ks_pvalue": 0.5343
+      },
+      {
+        "feature": "V10",
+        "psi": 0.0164,
+        "ks_pvalue": 0.4676
+      },
+      {
+        "feature": "V6",
+        "psi": 0.0142,
+        "ks_pvalue": 0.0841
+      },
+      {
+        "feature": "V8",
+        "psi": 0.0134,
+        "ks_pvalue": 0.4676
+      },
+      {
+        "feature": "V5",
+        "psi": 0.0132,
+        "ks_pvalue": 0.5807
+      },
+      {
+        "feature": "Time",
+        "psi": 0.0091,
+        "ks_pvalue": 0.3484
+      },
+      {
+        "feature": "V26",
+        "psi": 0.0091,
+        "ks_pvalue": 0.4894
+      },
+      {
+        "feature": "V1",
+        "psi": 0.0086,
+        "ks_pvalue": 0.2969
+      }
+    ]
+  },
+  "siljitilgan_oyna": {
+    "drifted_features": 5,
+    "alert": true,
+    "top": [
+      {
+        "feature": "V10",
+        "psi": 4.5722,
+        "ks_pvalue": 0.0
+      },
+      {
+        "feature": "V14",
+        "psi": 4.086,
+        "ks_pvalue": 0.0
+      },
+      {
+        "feature": "V12",
+        "psi": 3.4101,
+        "ks_pvalue": 0.0
+      },
+      {
+        "feature": "V4",
+        "psi": 2.272,
+        "ks_pvalue": 0.0
+      },
+      {
+        "feature": "Amount",
+        "psi": 0.4908,
+        "ks_pvalue": 0.0
+      },
+      {
+        "feature": "V24",
+        "psi": 0.017,
+        "ks_pvalue": 0.5343
+      },
+      {
+        "feature": "V6",
+        "psi": 0.0142,
+        "ks_pvalue": 0.0841
+      },
+      {
+        "feature": "V8",
+        "psi": 0.0134,
+        "ks_pvalue": 0.4676
+      }
+    ]
+  },
+  "evidently": "Evidently ishlamadi: yangi API: ImportError: cannot import name 'infer_dtype_from_object' from 'pandas.core.dtypes.common' (C:\\Users\\alijo\\fraud-ai\\.venv\\Lib\\site-packages\\pandas\\core\\dtypes\\common.py) | eski API: ImportError: cannot import name 'infer_dtype_from_object' from 'pandas.core.dtypes.common' (C:\\Users\\alijo\\fraud-ai\\.venv\\Lib\\site-packages\\pandas\\core\\dtypes\\common.py)"
+}
