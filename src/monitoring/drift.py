@@ -30,11 +30,13 @@ def drift_table(ref, cur):
 
 
 def shifted(df):
-    """Simulyatsiya: Amount 3 baravar oshadi, muhim V-komponentalar siljiydi."""
+    """Firibgarlik hujumini taqlid qiladi: V4 oshadi, V10/V12/V14 kamayadi, summa x3."""
     out = df.copy()
-    out["Amount"] = out["Amount"] * 3
-    for c in ["V4", "V10", "V12", "V14"]:
-        out[c] = out[c] + 2.0
+    for col, delta in {"V4": 2.0, "V10": -2.0, "V12": -2.0, "V14": -2.0}.items():
+        if col in out.columns:
+            out[col] = out[col] + delta
+    if "Amount" in out.columns:
+        out["Amount"] = out["Amount"] * 3
     return out
 
 

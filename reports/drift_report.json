@@ -50,18 +50,18 @@
     "alert": true,
     "top": [
       {
-        "feature": "V10",
-        "psi": 4.5722,
+        "feature": "V12",
+        "psi": 5.3013,
         "ks_pvalue": 0.0
       },
       {
         "feature": "V14",
-        "psi": 4.086,
+        "psi": 4.3576,
         "ks_pvalue": 0.0
       },
       {
-        "feature": "V12",
-        "psi": 3.4101,
+        "feature": "V10",
+        "psi": 3.9291,
         "ks_pvalue": 0.0
       },
       {
@@ -91,5 +91,5 @@
       }
     ]
   },
-  "evidently": "Evidently ishlamadi: yangi API: ImportError: cannot import name 'infer_dtype_from_object' from 'pandas.core.dtypes.common' (C:\\Users\\alijo\\fraud-ai\\.venv\\Lib\\site-packages\\pandas\\core\\dtypes\\common.py) | eski API: ImportError: cannot import name 'infer_dtype_from_object' from 'pandas.core.dtypes.common' (C:\\Users\\alijo\\fraud-ai\\.venv\\Lib\\site-packages\\pandas\\core\\dtypes\\common.py)"
+  "evidently": "Evidently alohida muhitda tuziladi (src.monitoring.evidently_report)"
 }
