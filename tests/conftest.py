@@ -1,7 +1,8 @@
-"""CI'da model fayllari yo'q: model talab qiladigan testlar o'tkazib yuboriladi."""
-from pathlib import Path
+"""CI'da og'ir kutubxonalar yo'q: ularni talab qiladigan testlar o'tkazib yuboriladi."""
+from importlib.util import find_spec
 
-ROOT = Path(__file__).resolve().parent.parent
 collect_ignore = []
-if not (ROOT / "models" / "model_info.json").exists():
-    collect_ignore += ["test_api.py", "test_model.py"]
+if find_spec("fastapi") is None:
+    collect_ignore.append("test_api.py")
+if find_spec("lightgbm") is None:
+    collect_ignore.append("test_model.py")
